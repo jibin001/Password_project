@@ -10,11 +10,11 @@ from flask_bcrypt import Bcrypt #type: ignore
 
 app = Flask(__name__)
 
-# ✔ Configure first
+
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///database.db'
 app.config['SECRET_KEY'] = 'thisisasecretkey'
 
-# ✔ Initialize db after setting config
+
 db = SQLAlchemy(app)
 bcrypt = Bcrypt(app)
 

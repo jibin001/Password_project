@@ -1,7 +1,7 @@
 from flask import Flask, render_template #type: ignore
 from flask_sqlalchemy import SQLAlchemy #type: ignore
 from flask_login import UserMixin #type: ignore
-from flask_wtf import wtforms #type: ignore
+from flask_wtf import FlaskForm #type: ignore
 from wtforms import StringField, PasswordField, SubmitField #type: ignore
 from wtforms.validators import InputRequired, Length, ValidationError #type: ignore
 
@@ -23,7 +23,7 @@ class User(db.Model, UserMixin):
     password = db.Column(db.String(80), nullable=False)
     
 
-class RegisterForm(FlaskForm): #type: ignore
+class RegisterForm(FlaskForm):
     username = StringField(validators=[InputRequired(), Length(
         min=4, max=20)], render_kw={"placeholder": "Username"})
     
@@ -42,7 +42,7 @@ def validate_username(self, username):
             "That username already exists. Please choose a different one."
         )
 
-class LoginForm(FlaskForm): #type: ignore
+class LoginForm(FlaskForm):
     username = StringField(validators=[InputRequired(), Length(
         min=4, max=20)], render_kw={"placeholder": "Username"})
     
@@ -56,13 +56,15 @@ class LoginForm(FlaskForm): #type: ignore
 def home():
     return render_template("home.html")
 
-@app.route("/login")
+@app.route("/login", methods = ['GET', 'POST'])
 def login():
-    return render_template("login.html")
+    form = LoginForm()
+    return render_template("login.html", form=form)
 
-@app.route("/register")
+@app.route("/register", methods = ['GET', 'POST'])
 def register():
-    return render_template("register.html")
+    form = RegisterForm()
+    return render_template("register.html", form=form)
 
 if __name__ == "__main__":
     app.run(debug=True)
